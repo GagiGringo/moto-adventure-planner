@@ -26,5 +26,9 @@ export class RoutesService {
     const newRoute = this.routeRepository.create(route);
 
     return this.routeRepository.save(newRoute);
+    
   }
+  async deleteRoute(id: number) {
+  return this.routeRepository.delete(id);
+}
 }

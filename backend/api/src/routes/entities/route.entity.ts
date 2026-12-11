@@ -16,4 +16,10 @@ export class RouteEntity {
 
   @Column('float')
   rating: number;
+
+  @Column()
+  category: string;
+
+  @Column()
+  startLocation: string;
 }
