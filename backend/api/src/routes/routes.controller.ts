@@ -1,26 +1,26 @@
 import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { RoutesService } from './routes.service.js';
 import { CreateRouteDto } from './dto/create-route.dto.js';
+import { ApiTags, ApiBody } from '@nestjs/swagger';
 
+@ApiTags('Routes')
 @Controller('api/routes')
 export class RoutesController {
   constructor(private readonly routesService: RoutesService) {}
 
   @Get()
-  getRoutes() {
+  async getRoutes() {
     return this.routesService.getRoutes();
   }
 
   @Get(':id')
-  getRouteById(@Param('id') id: string) {
+  async getRouteById(@Param('id') id: string) {
     return this.routesService.getRouteById(Number(id));
   }
 
   @Post()
-  createRoute(@Body() route: CreateRouteDto) {
-    return {
-      message: 'Route created',
-      route,
-    };
+  @ApiBody({ type: CreateRouteDto })
+  async createRoute(@Body() route: CreateRouteDto) {
+    return this.routesService.createRoute(route);
   }
 }
